@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tadese Fish House | Lake-to-Table Dining Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1a5f7a;
+            --accent-teal: #2a9d8f;
+            --warm-white: #f8f9fa;
+            --dark-charcoal: #2d3436;
+            --fresh-green: #27ae60;
+            --gold-accent: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-charcoal);
+            background-color: var(--warm-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 80px; /* Space for fixed header */
+        }
+        html, body {
+              overflow-x: hidden;
+        }
+        /* Header & Navigation Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(26, 95, 122, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo-nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--gold-accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 10px 0;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold-accent);
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-content a {
+            color: var(--dark-charcoal) !important;
+            padding: 15px 20px !important;
+            display: block;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f5f5f5;
+            color: var(--primary-blue) !important;
+        }
+
+        .dropdown-content a i {
+            margin-right: 10px;
+            color: var(--accent-teal);
+        }
+
+        /* Language Selector */
+        .language-selector {
+            position: relative;
+        }
+
+        .language-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .language-options {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            min-width: 150px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .language-options.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .language-option {
+            display: block;
+            padding: 12px 20px;
+            color: var(--dark-charcoal);
+            text-decoration: none;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .language-option:last-child {
+            border-bottom: none;
+        }
+
+        .language-option:hover {
+            background-color: #f5f5f5;
+            color: var(--primary-blue);
+        }
+
+        .language-option.active {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .language-flag {
+            width: 20px;
+            height: 15px;
+            display: inline-block;
+            margin-right: 8px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .flag-english {
+            background: linear-gradient(to bottom, #012169 0%, #012169 33%, #fff 33%, #fff 66%, #c8102e 66%, #c8102e 100%);
+        }
+
+        .flag-oromic {
+            background: linear-gradient(to bottom, #da121a 0%, #da121a 33%, #fcdd09 33%, #fcdd09 66%, #078930 66%, #078930 100%);
+        }
+
+        .flag-amharic {
+            background: linear-gradient(to right, #da121a 0%, #da121a 33%, #fcdd09 33%, #fcdd09 66%, #078930 66%, #078930 100%);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            margin-top: -80px; /* Adjust for fixed header */
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        .hero-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .tagline {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            color: var(--warm-white);
+        }
+
+        .highlight {
+            color: var(--gold-accent);
+            font-weight: 700;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-teal);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-blue);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            background-color: var(--primary-blue);
+            color: white;
+            font-size: 2.5rem;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .feature-content {
+            padding: 30px;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        .lake-showcase {
+            background-color: #e8f4f8;
+            position: relative;
+        }
+
+        .lake-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .lake-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .lake-image {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            background: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover;
+        }
+
+        .brunch-menu {
+            background-color: white;
+        }
+
+        .menu-highlight {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .menu-item {
+            width: 300px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .menu-item-image {
+            height: 200px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .menu-item-content {
+            padding: 25px;
+        }
+
+        .menu-item-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+
+        .menu-item-desc {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .menu-item-price {
+            font-weight: 700;
+            color: var(--accent-teal);
+            font-size: 1.2rem;
+        }
+
+        .freshness-counter {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .counter-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .counter-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 10px;
+        }
+
+        .counter-text {
+            font-size: 1.1rem;
+            color: var(--dark-charcoal);
+        }
+
+        .contact-section {
+            background-color: #f9f9f9;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            background-color: var(--accent-teal);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .contact-details h3 {
+            margin-bottom: 5px;
+            color: var(--primary-blue);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: var(--accent-teal);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-blue);
+        }
+
+        .location-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .location-card {
+            width: 350px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .location-header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .location-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .location-body {
+            padding: 25px;
+        }
+
+        .location-info {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .location-info i {
+            color: var(--accent-teal);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+
+        /* Google Maps Container */
+        .map-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-weight: 600;
+        }
+
+        .footer {
+            background-color: var(--primary-blue);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 992px) {
+            nav ul {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(26, 95, 122, 0.98);
+                backdrop-filter: blur(10px);
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            nav ul li {
+                width: 100%;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            nav ul li a {
+                padding: 15px 0;
+                display: block;
+            }
+            
+            .dropdown-content {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background-color: rgba(255, 255, 255, 0.05);
+                margin-left: 20px;
+                margin-top: 10px;
+                margin-bottom: 10px;
+            }
+            
+            .hero-logo {
+                font-size: 3rem;
+            }
+            
+            .tagline {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .language-options {
+                right: auto;
+                left: 0;
+            }
+        }
+      /* In your CSS section */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+/* Optional enhanced scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-teal);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-blue);
+}
+
+/* Add to your existing CSS */
+
+/* On mobile, reposition the language selector */
+@media (max-width: 768px) {
+    .header-container {
+        position: relative;
+    }
+    
+    /* Move language selector below the menu when open */
+    .language-selector {
+        position: absolute;
+        top: 100%;
+        right: 20px;
+        margin-top: 0;
+        z-index: 1001;
+    }
+    
+    /* When mobile menu is open, show language selector below it */
+    nav.active ~ .language-selector {
+        position: fixed;
+        top: 80px; /* Below the header */
+        right: 20px;
+        background-color: rgba(26, 95, 122, 0.98);
+        padding: 10px;
+        border-radius: 5px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Adjust language button for mobile */
+    .language-btn {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+    
+    /* Position language options below the button */
+    .language-options {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: auto;
+        width: 150px;
+    }
+}
+        
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo-nav">
+                <a href="#home" class="logo">Tadese <span>Fish House</span></a>
+                <button class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home" data-translate="home"><i class="fas fa-home"></i> <span class="translatable">Home</span></a></li>
+                        <li><a href="#menu" data-translate="menu"><i class="fas fa-utensils"></i> <span class="translatable">Menu</span></a></li>
+                        <li><a href="#source" data-translate="source"><i class="fas fa-water"></i> <span class="translatable">Source</span></a></li>
+                        <li class="dropdown">
+                            <a href="#brunch" data-translate="brunch"><i class="fas fa-sun"></i> <span class="translatable">Brunch</span> <i class="fas fa-chevron-down"></i></a>
+                            <div class="dropdown-content">
+                                <a href="#zway-brunch" data-translate="zway_specialties"><i class="fas fa-fish"></i> <span class="translatable">Zway Lake Specialties</span></a>
+                                <a href="#addis-brunch" data-translate="addis_brunch"><i class="fas fa-city"></i> <span class="translatable">Addis Ababa Brunch</span></a>
+                            </div>
+                        </li>
+                        <li><a href="#contact" data-translate="contact"><i class="fas fa-envelope"></i> <span class="translatable">Contact</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <!-- Language Selector -->
+            <div class="language-selector">
+                <button class="language-btn" id="languageBtn">
+                    <span class="language-flag flag-english"></span>
+                    <span class="translatable">English</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="language-options" id="languageOptions">
+                    <a href="#" class="language-option active" data-lang="en">
+                        <span class="language-flag flag-english"></span>
+                        <span class="translatable">English</span>
+                    </a>
+                    <a href="#" class="language-option" data-lang="om">
+                        <span class="language-flag flag-oromic"></span>
+                        <span class="translatable">Oromic</span>
+                    </a>
+                    <a href="#" class="language-option" data-lang="am">
+                        <span class="language-flag flag-amharic"></span>
+                        <span class="translatable">Amharic</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-logo">Tadese Fish House</h1>
+            <p class="tagline" data-translate="tagline1">Where <span class="highlight" data-translate="highlight1">Lake-to-Table Freshness</span> Meets Modern Culinary Excellence</p>
+            <p class="tagline" data-translate="tagline2">Sourcing directly from <span class="highlight" data-translate="highlight2">Zway Lake</span> for an unparalleled dining experience</p>
+            <a href="#brunch" class="cta-button" data-translate="explore_brunch">Explore Our Brunch Menu</a>
+        </div>
+        
+        <!-- Animated fish elements -->
+        <div class="fish-animation" id="fishAnimation"></div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section" id="menu">
+        <h2 class="section-title" data-translate="our_dishes">Our Signature Dishes</h2>
+        <div class="menu-highlight">
+            <div class="menu-item">
+                <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="menu-item-content">
+                    <h3 class="menu-item-title" data-translate="dish1_title">Zway Lake Trout Benedict</h3>
+                    <p class="menu-item-desc" data-translate="dish1_desc">Pan-seared trout on artisan bread with poached eggs and dill hollandaise.</p>
+                    <div class="menu-item-price">$18.50</div>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="menu-item-content">
+                    <h3 class="menu-item-title" data-translate="dish2_title">Catfish & Avocado Toast</h3>
+                    <p class="menu-item-desc" data-translate="dish2_desc">Smoked catfish on sourdough with avocado, radish, and lemon zest.</p>
+                    <div class="menu-item-price">$16.00</div>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1559715745-e1b33a271c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="menu-item-content">
+                    <h3 class="menu-item-title" data-translate="dish3_title">Fisherman's Breakfast Bowl</h3>
+                    <p class="menu-item-desc" data-translate="dish3_desc">Grilled tilapia with quinoa, poached eggs, spinach, and tahini dressing.</p>
+                    <div class="menu-item-price">$20.00</div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="#" class="cta-button" data-translate="view_full_menu">View Full Menu</a>
+        </div>
+    </section>
+
+    <!-- Source Section -->
+    <section class="section lake-showcase" id="source">
+        <h2 class="section-title" data-translate="our_source">Our Source: Zway Lake</h2>
+        <div class="lake-content">
+            <div class="lake-text">
+                <p data-translate="source_desc1">Zway Lake, one of Ethiopia's most abundant freshwater sources, provides a unique ecosystem that yields fish with exceptional flavor and texture. Our exclusive partnership ensures:</p>
+                <ul style="margin-top: 20px; margin-left: 20px;">
+                    <li style="margin-bottom: 10px;" data-translate="source_item1">Daily catch delivered within hours</li>
+                    <li style="margin-bottom: 10px;" data-translate="source_item2">Support for local fishing communities</li>
+                    <li style="margin-bottom: 10px;" data-translate="source_item3">Sustainable harvesting methods</li>
+                    <li style="margin-bottom: 10px;" data-translate="source_item4">Traceability from lake to your table</li>
+                </ul>
+                <p style="margin-top: 20px;" data-translate="source_desc2">This direct connection allows us to maintain unparalleled quality while preserving the lake's natural balance.</p>
+                
+                <div class="freshness-counter" id="freshnessCounter">
+                    <div class="counter-item">
+                        <div class="counter-number" id="hoursFresh">0</div>
+                        <div class="counter-text" data-translate="counter1">Hours from lake to plate</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-number" id="dailyCatch">0</div>
+                        <div class="counter-text" data-translate="counter2">Kilos delivered daily</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-number" id="speciesCount">0</div>
+                        <div class="counter-text" data-translate="counter3">Native species served</div>
+                    </div>
+                </div>
+            </div>
+            <div class="lake-image"></div>
+        </div>
+    </section>
+
+    <!-- Brunch Section -->
+    <section class="section brunch-menu" id="brunch">
+        <h2 class="section-title" data-translate="brunch_experiences">Brunch Experiences</h2>
+        
+        <!-- Zway Lake Brunch -->
+        <div id="zway-brunch" style="margin-bottom: 80px;">
+            <h3 style="text-align: center; color: var(--primary-blue); font-size: 2rem; margin-bottom: 30px;">
+                <i class="fas fa-fish"></i> <span class="translatable" data-translate="zway_specialties">Zway Lake Specialties Brunch</span>
+            </h3>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.1rem;" data-translate="zway_desc">
+                Experience the authentic flavors of Zway Lake with our specialty brunch menu featuring traditional preparations with a modern twist.
+            </p>
+            
+            <div class="menu-highlight">
+                <div class="menu-item">
+                    <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="menu-item-content">
+                        <h3 class="menu-item-title" data-translate="zway_dish1_title">Zway Fisherman's Platter</h3>
+                        <p class="menu-item-desc" data-translate="zway_dish1_desc">A selection of smoked, grilled, and fried fish from Zway Lake with traditional sides.</p>
+                        <div class="menu-item-price">$24.00</div>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="menu-item-content">
+                        <h3 class="menu-item-title" data-translate="zway_dish2_title">Lake-Style Fish Pancakes</h3>
+                        <p class="menu-item-desc" data-translate="zway_dish2_desc">Fluffy pancakes with smoked fish, herbs, and traditional Zway spices.</p>
+                        <div class="menu-item-price">$17.50</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Zway Lake Map -->
+            <div style="margin-top: 50px;">
+                <h4 style="color: var(--primary-blue); margin-bottom: 15px; text-align: center;" data-translate="find_us">Find Us at Zway Lake</h4>
+                <div class="map-container">
+                    <div id="zway-map" class="map-placeholder">
+                        Loading Zway Lake Location...
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Addis Ababa Brunch -->
+        <div id="addis-brunch">
+            <h3 style="text-align: center; color: var(--primary-blue); font-size: 2rem; margin-bottom: 30px;">
+                <i class="fas fa-city"></i> <span class="translatable" data-translate="addis_brunch">Addis Ababa Urban Brunch</span>
+            </h3>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.1rem;" data-translate="addis_desc">
+                Our city-inspired brunch menu blends international flavors with Zway Lake's freshness for a cosmopolitan dining experience.
+            </p>
+            
+            <div class="menu-highlight">
+                <div class="menu-item">
+                    <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1553621042-f6e147245754?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="menu-item-content">
+                        <h3 class="menu-item-title" data-translate="addis_dish1_title">Addis Avocado & Fish Toast</h3>
+                        <p class="menu-item-desc" data-translate="addis_dish1_desc">Sourdough toast with avocado, smoked fish, cherry tomatoes, and microgreens.</p>
+                        <div class="menu-item-price">$19.00</div>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1482049016688-2d3e1b311543?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="menu-item-content">
+                        <h3 class="menu-item-title" data-translate="addis_dish2_title">City Brunch Bowl</h3>
+                        <p class="menu-item-desc" data-translate="addis_dish2_desc">Grilled fish, quinoa, roasted vegetables, and tahini dressing.</p>
+                        <div class="menu-item-price">$22.00</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Addis Ababa Map -->
+            <div style="margin-top: 50px;">
+                <h4 style="color: var(--primary-blue); margin-bottom: 15px; text-align: center;" data-translate="find_us">Find Us in Addis Ababa</h4>
+                <div class="map-container">
+                    <div id="addis-map" class="map-placeholder">
+                        Loading Addis Ababa Location...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <h2 class="section-title" data-translate="contact_us">Contact Us</h2>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3 style="color: var(--primary-blue); margin-bottom: 30px; font-size: 1.8rem;" data-translate="get_in_touch">Get In Touch</h3>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3 data-translate="our_locations">Our Locations</h3>
+                        <p data-translate="visit_us">Visit us at our two premier locations</p>
+                    </div>
+                </div>
+                
+                <div class="location-cards">
+                    <div class="location-card">
+                        <div class="location-header">
+                            <h3><i class="fas fa-fish"></i> <span data-translate="zway_lake">Zway Lake</span></h3>
+                            <p data-translate="lakeside_restaurant">Lakeside Restaurant</p>
+                        </div>
+                        <div class="location-body">
+                            <div class="location-info">
+                                <i class="fas fa-map-pin"></i>
+                                <div>
+                                    <strong data-translate="address">Address:</strong><br>
+                                    <span data-translate="zway_address">Lakeshore Road, Zway, Ethiopia</span>
+                                </div>
+                            </div>
+                            <div class="location-info">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <strong data-translate="phone">Phone:</strong><br>
+                                    +251 123 456 789
+                                </div>
+                            </div>
+                            <div class="location-info">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <strong data-translate="hours">Hours:</strong><br>
+                                    <span data-translate="zway_hours">Brunch: 9AM - 2PM Daily<br>Dinner: 6PM - 10PM Daily</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="location-card">
+                        <div class="location-header">
+                            <h3><i class="fas fa-city"></i> <span data-translate="addis_ababa">Addis Ababa</span></h3>
+                            <p data-translate="city_restaurant">City Center Restaurant</p>
+                        </div>
+                        <div class="location-body">
+                            <div class="location-info">
+                                <i class="fas fa-map-pin"></i>
+                                <div>
+                                    <strong data-translate="address">Address:</strong><br>
+                                    <span data-translate="addis_address">Bole Road, Addis Ababa, Ethiopia</span>
+                                </div>
+                            </div>
+                            <div class="location-info">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <strong data-translate="phone">Phone:</strong><br>
+                                    +251 987 654 321
+                                </div>
+                            </div>
+                            <div class="location-info">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <strong data-translate="hours">Hours:</strong><br>
+                                    <span data-translate="addis_hours">Brunch: 10AM - 3PM Daily<br>Dinner: 6PM - 11PM Daily</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3 style="color: var(--primary-blue); margin-bottom: 30px; font-size: 1.8rem;" data-translate="send_message">Send Us a Message</h3>
+                
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name" data-translate="full_name">Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" data-translate="email_address">Email Address</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location" data-translate="preferred_location">Preferred Location</label>
+                        <select id="location">
+                            <option value="" data-translate="select_location">Select a location</option>
+                            <option value="zway" data-translate="zway_restaurant">Zway Lake Restaurant</option>
+                            <option value="addis" data-translate="addis_restaurant">Addis Ababa Restaurant</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject" data-translate="subject">Subject</label>
+                        <input type="text" id="subject" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message" data-translate="your_message">Your Message</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" data-translate="send_message_btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">Tadese Fish House</div>
+        <p data-translate="footer_tagline">Lake-to-Table Freshness • Modern Brunch Experience • Sustainable Sourcing</p>
+        <p style="margin-top: 20px; opacity: 0.9;" data-translate="footer_slogan">Direct from Zway Lake to Your Plate</p>
+        <p style="margin-top: 30px; font-size: 0.9rem; opacity: 0.7;">&copy; 2023 Tadese Fish House. <span data-translate="all_rights">All rights reserved.</span></p>
+    </footer>
+
+    <!-- Google Maps API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA0C5Lf6d5q6lB1q5q6lB1q5q6lB1q5q6lB1&callback=initMaps" async defer></script>
+
+    <script>
+        // Translation Data
+        const translations = {
+            en: {
+                // Navigation
+                home: "Home",
+                menu: "Menu",
+                source: "Source",
+                brunch: "Brunch",
+                contact: "Contact",
+                zway_specialties: "Zway Lake Specialties",
+                addis_brunch: "Addis Ababa Brunch",
+                
+                // Hero Section
+                tagline1: "Where Lake-to-Table Freshness Meets Modern Culinary Excellence",
+                highlight1: "Lake-to-Table Freshness",
+                tagline2: "Sourcing directly from Zway Lake for an unparalleled dining experience",
+                highlight2: "Zway Lake",
+                explore_brunch: "Explore Our Brunch Menu",
+                
+                // Menu Section
+                our_dishes: "Our Signature Dishes",
+                dish1_title: "Zway Lake Trout Benedict",
+                dish1_desc: "Pan-seared trout on artisan bread with poached eggs and dill hollandaise.",
+                dish2_title: "Catfish & Avocado Toast",
+                dish2_desc: "Smoked catfish on sourdough with avocado, radish, and lemon zest.",
+                dish3_title: "Fisherman's Breakfast Bowl",
+                dish3_desc: "Grilled tilapia with quinoa, poached eggs, spinach, and tahini dressing.",
+                view_full_menu: "View Full Menu",
+                
+                // Source Section
+                our_source: "Our Source: Zway Lake",
+                source_desc1: "Zway Lake, one of Ethiopia's most abundant freshwater sources, provides a unique ecosystem that yields fish with exceptional flavor and texture. Our exclusive partnership ensures:",
+                source_item1: "Daily catch delivered within hours",
+                source_item2: "Support for local fishing communities",
+                source_item3: "Sustainable harvesting methods",
+                source_item4: "Traceability from lake to your table",
+                source_desc2: "This direct connection allows us to maintain unparalleled quality while preserving the lake's natural balance.",
+                counter1: "Hours from lake to plate",
+                counter2: "Kilos delivered daily",
+                counter3: "Native species served",
+                
+                // Brunch Section
+                brunch_experiences: "Brunch Experiences",
+                zway_desc: "Experience the authentic flavors of Zway Lake with our specialty brunch menu featuring traditional preparations with a modern twist.",
+                zway_dish1_title: "Zway Fisherman's Platter",
+                zway_dish1_desc: "A selection of smoked, grilled, and fried fish from Zway Lake with traditional sides.",
+                zway_dish2_title: "Lake-Style Fish Pancakes",
+                zway_dish2_desc: "Fluffy pancakes with smoked fish, herbs, and traditional Zway spices.",
+                addis_desc: "Our city-inspired brunch menu blends international flavors with Zway Lake's freshness for a cosmopolitan dining experience.",
+                addis_dish1_title: "Addis Avocado & Fish Toast",
+                addis_dish1_desc: "Sourdough toast with avocado, smoked fish, cherry tomatoes, and microgreens.",
+                addis_dish2_title: "City Brunch Bowl",
+                addis_dish2_desc: "Grilled fish, quinoa, roasted vegetables, and tahini dressing.",
+                find_us: "Find Us",
+                
+                // Contact Section
+                contact_us: "Contact Us",
+                get_in_touch: "Get In Touch",
+                our_locations: "Our Locations",
+                visit_us: "Visit us at our two premier locations",
+                zway_lake: "Zway Lake",
+                lakeside_restaurant: "Lakeside Restaurant",
+                addis_ababa: "Addis Ababa",
+                city_restaurant: "City Center Restaurant",
+                address: "Address:",
+                zway_address: "Lakeshore Road, Zway, Ethiopia",
+                addis_address: "Bole Road, Addis Ababa, Ethiopia",
+                phone: "Phone:",
+                hours: "Hours:",
+                zway_hours: "Brunch: 9AM - 2PM Daily<br>Dinner: 6PM - 10PM Daily",
+                addis_hours: "Brunch: 10AM - 3PM Daily<br>Dinner: 6PM - 11PM Daily",
+                send_message: "Send Us a Message",
+                full_name: "Full Name",
+                email_address: "Email Address",
+                preferred_location: "Preferred Location",
+                select_location: "Select a location",
+                zway_restaurant: "Zway Lake Restaurant",
+                addis_restaurant: "Addis Ababa Restaurant",
+                subject: "Subject",
+                your_message: "Your Message",
+                send_message_btn: "Send Message",
+                
+                // Footer
+                footer_tagline: "Lake-to-Table Freshness • Modern Brunch Experience • Sustainable Sourcing",
+                footer_slogan: "Direct from Zway Lake to Your Plate",
+                all_rights: "All rights reserved."
+            },
+            om: {
+                // Navigation
+                home: "Mana",
+                menu: "Menyuu",
+                source: "Kuusaa",
+                brunch: "Biraanchii",
+                contact: "Nageenyi",
+                zway_specialties: "Zway Lake Gaarii",
+                addis_brunch: "Addis Ababa Biraanchii",
+                
+                // Hero Section
+                tagline1: "Eessaa Gaaddisa Harka Geessaa Dhiigaa Ni Waliin Qophii Dhiigaa Har'aa",
+                highlight1: "Gaaddisa Harka Geessaa Dhiigaa",
+                tagline2: "Kuusaa Zway Lake irraa sirrii ta'een beekumsa nyaata hin qabneef",
+                highlight2: "Zway Lake",
+                explore_brunch: "Menyuu Biraanchii Keenya Ilaali",
+                
+                // Menu Section
+                our_dishes: "Nyaanni Mallattoo Keenya",
+                dish1_title: "Zway Lake Trout Benedict",
+                dish1_desc: "Trout bifa laga Zway irratti ho'ifame, daboowwan artisan irratti, hanciin poochidhaan fi dill hollandaaseen.",
+                dish2_title: "Catfish & Avocado Toast",
+                dish2_desc: "Catfish aannanii, avocado, radish, fi lemon zest waliin daboowwan sourdough irratti.",
+                dish3_title: "Ujummata Nyaata Bariisaa",
+                dish3_desc: "Tilapia ho'ifame, quinoa, hanciin poochidhaa, spinach, fi dressing tahini waliin.",
+                view_full_menu: "Menyuu Guutuu Ilaali",
+                
+                // Source Section
+                our_source: "Kuusaa Keenya: Zway Lake",
+                source_desc1: "Zway Lake, tokko kuusaa bishaan adii Ethiopia kan baay'ee guddaa, ecosystem sirrii ta'een qabu kan qurxummii fi texture gaarii qabu qopheessu. Walii galtee keenya ofii qofa ta'e ni danda'aa:",
+                source_item1: "Qabsiifamuu guyyaa guyyuu sa'aatii keessatti",
+                source_item2: "Deeggarsa ummata ujummata biraa",
+                source_item3: "Mala qabeenya bishaanii eegumsaa",
+                source_item4: "Daddaffii laga irraa gara meeshaa kee",
+                source_desc2: "Kana dhaabbannaa tokkicha qulqullina hin qabne ta'ee eegumsa laga uumamaa eeguuf nu dandeessisa.",
+                counter1: "Sa'aatii laga irraa gara meeshaatti",
+                counter2: "Kiiloogiraamii guyyaa guyyuu kenname",
+                counter3: "Gosa uumamaa kenname",
+                
+                // Brunch Section
+                brunch_experiences: "Beekumsa Biraanchii",
+                zway_desc: "Beekumsa dhugaa Zway Lake qopheessinaa nyaata biraanchii gaarii keenya waliin, qopheessinaa durii waliin hojiin har'aa.",
+                zway_dish1_title: "Safara Ujummata Zway",
+                zway_dish1_desc: "Filannoo qurxummii aannanii, ho'ifame, fi firiirame laga Zway irraa waliin gaarii durii.",
+                zway_dish2_title: "Kitaabilee Qurxummii Bofa Laga",
+                zway_dish2_desc: "Kitaabilee goggogaa, qurxummii aannanii, utubaa, fi utubaa durii Zway waliin.",
+                addis_desc: "Menyuu biraanchii keenya magaalaa akeekkate, beekumsa biyya alaa waliin qurxummii Zway Lake fiixee ta'een qopheessinaa beekumsa nyaata addunyaa.",
+                addis_dish1_title: "Addis Avocado & Qurxummii Toast",
+                addis_dish1_desc: "Toast sourdough, avocado, qurxummii aannanii, tomatoes cherry, fi microgreens waliin.",
+                addis_dish2_title: "Bowl Biraanchii Magaalaa",
+                addis_dish2_desc: "Qurxummii ho'ifame, quinoa, qophii ho'ifame, fi dressing tahini waliin.",
+                find_us: "Nu Argadhu",
+                
+                // Contact Section
+                contact_us: "Nu Waliin Hidhu",
+                get_in_touch: "Nu Waliin Hidhu",
+                our_locations: "Bakka Keenya",
+                visit_us: "Nu bakka lamatti gaarii ta'ee ilaali",
+                zway_lake: "Zway Lake",
+                lakeside_restaurant: "Mana Nyaata Bofa Laga",
+                addis_ababa: "Addis Ababa",
+                city_restaurant: "Mana Nyaata Giddugala Magaalaa",
+                address: "Teessoo:",
+                zway_address: "Moggaa Bofa Laga, Zway, Itoophiyaa",
+                addis_address: "Moggaa Bole, Addis Ababa, Itoophiyaa",
+                phone: "Bilbila:",
+                hours: "Yeroo:",
+                zway_hours: "Biraanchii: 9:00WB - 2:00WB Guyyaa Guyyaa<br>Waaree: 6:00WB - 10:00WB Guyyaa Guyyaa",
+                addis_hours: "Biraanchii: 10:00WB - 3:00WB Guyyaa Guyyaa<br>Waaree: 6:00WB - 11:00WB Guyyaa Guyyaa",
+                send_message: "Ergaa Nu Geessisi",
+                full_name: "Maqaa Guutuu",
+                email_address: "Teessoo Imeelii",
+                preferred_location: "Bakka Filatamuu",
+                select_location: "Bakka filadhu",
+                zway_restaurant: "Mana Nyaata Zway Lake",
+                addis_restaurant: "Mana Nyaata Addis Ababa",
+                subject: "Madaala",
+                your_message: "Ergaa Keessan",
+                send_message_btn: "Ergaa Ergi",
+                
+                // Footer
+                footer_tagline: "Gaaddisa Harka Geessaa Dhiigaa • Beekumsa Biraanchii Har'aa • Kuusaa Eegumsaa",
+                footer_slogan: "Sirrii Zway Lake irraa gara Meeshaa Keessan",
+                all_rights: "Mirsaan hundi eegama."
+            },
+            am: {
+                // Navigation
+                home: "ቤት",
+                menu: "ምግብ ዝርዝር",
+                source: "ምንጭ",
+                brunch: "ብራንች",
+                contact: "አግኙን",
+                zway_specialties: "ዝዋይ ሀይቅ ልዩ ምግቦች",
+                addis_brunch: "አዲስ አበባ ብራንች",
+                
+                // Hero Section
+                tagline1: "ከሀይቅ ወደ ጠረጴዛ ትኩስ እና ዘመናዊ ምግብ ጥበብ የሚገናኝበት",
+                highlight1: "ከሀይቅ ወደ ጠረጴዛ ትኩስ",
+                tagline2: "በቀጥታ ከዝዋይ ሀይቅ ለማግኘት የማይነፃፀር የምግብ ተሞክሮ",
+                highlight2: "ዝዋይ ሀይቅ",
+                explore_brunch: "የብራንች ምግብ ዝርዝራችንን ይመልከቱ",
+                
+                // Menu Section
+                our_dishes: "ልዩ ምግቦቻችን",
+                dish1_title: "ዝዋይ ሀይቅ ትራውት ቤኔዲክት",
+                dish1_desc: "በምርት ባለሙያ እንጀራ ላይ የተቀመጠ የዝዋይ ሀይቅ ትራውት ከተቀቀሉ እንቁላሎች እና ድል ሆላንዴዝ ጋር።",
+                dish2_title: "ካትፊሽ እና አቮካዶ ቶስት",
+                dish2_desc: "በሶርዶ እንጀራ ላይ የተቀመጠ የተጨማለቀ ካትፊሽ ከአቮካዶ፣ ሬዲሽ እና ሊሞን ዘይት ጋር።",
+                dish3_title: "የዓሳ አውጪ ሳህን ምግብ",
+                dish3_desc: "የተጠበሰ ቲላፒያ ከኩዊኖያ፣ ተቀቀሉ እንቁላሎች፣ ስፒናች እና ታሂኒ ልብስ ጋር።",
+                view_full_menu: "ሙሉ ምግብ ዝርዝር ይመልከቱ",
+                
+                // Source Section
+                our_source: "ምንጫችን: ዝዋይ ሀይቅ",
+                source_desc1: "ዝዋይ ሀይቅ ከኢትዮጵያ በረጅም ጊዜ የሚገኝ የንፁህ ውኃ ምንጭ ነው፣ ይህም ልዩ አካባቢን የሚያቀርብ እና የሚያምር ጣዕም እና አቀማመጥ ያለው ዓሳ ይሰጣል። የእኛ ልዩ ትብብር የሚከተሉትን ያረጋግጣል:",
+                source_item1: "ዕለታዊ ዓሳ በሰዓታት ውስጥ ይደርሳል",
+                source_item2: "ለአካባቢው ዓሳ አውጪ ማህበረሰቦች ድጋፍ",
+                source_item3: "ዘላቂ የዓሳ ማጥማት ዘዴዎች",
+                source_item4: "ከሀይቅ እስከ ጠረጴዛዎ የሚደርስ መከታተያ",
+                source_desc2: "ይህ ቀጥተኛ ግንኙነት ያልተለመደ ጥራትን ለመጠበቅ እና የሀይቁን ተፈጥሮአዊ ሚዛን ለመጠበቅ ያስችለናል።",
+                counter1: "ከሀይቅ እስከ ሳህን የሚፈጀው ሰዓት",
+                counter2: "ዕለታዊ የሚደርስ ኪሎግራም",
+                counter3: "የተገለጹ የተፈጥሮ ዓሣዎች",
+                
+                // Brunch Section
+                brunch_experiences: "የብራንች ተሞክሮዎች",
+                zway_desc: "የዝዋይ ሀይቅን እውነተኛ ጣዕም በዘመናዊ አሰራር ከተቀላቀለ ባህላዊ ዝግጅት ጋር በልዩ የብራንች ምግብ ዝርዝራችን ይቀምሱ።",
+                zway_dish1_title: "የዝዋይ ዓሳ አውጪ ምግብ ሳህን",
+                zway_dish1_desc: "ከዝዋይ ሀይቅ የተገኘ የተጨማለቀ፣ የተጠበሰ እና የተቆራረጠ ዓሳ ከባህላዊ ተቀናሾች ጋር።",
+                zway_dish2_title: "የሀይቅ ዓሳ ፓንኬክ",
+                zway_dish2_desc: "ከተጨማለቀ ዓሳ፣ ቅጠሎች እና ባህላዊ የዝዋይ ቅመሞች ጋር የተሰራ ሰፊ ፓንኬክ።",
+                addis_desc: "የከተማችን የብራንች ምግብ ዝርዝር ዓለም አቀፍ ጣዕሞችን ከዝዋይ ሀይቅ ትኩስነት ጋር በማዋሃድ የዓለም ከተማ የምግብ ተሞክሮን ያቀርባል።",
+                addis_dish1_title: "አዲስ አቮካዶ እና ዓሳ ቶስት",
+                addis_dish1_desc: "ሶርዶ ቶስት ከአቮካዶ፣ ተጨማለቀ ዓሳ፣ ቸሪ ቲማቲም እና ማይክሮግሪንስ ጋር።",
+                addis_dish2_title: "የከተማ ብራንች ሳህን",
+                addis_dish2_desc: "የተጠበሰ ዓሳ፣ ኩዊኖያ፣ የተጠበሰ አትክልት እና ታሂኒ ልብስ ጋር።",
+                find_us: "እዚህ ያግኙን",
+                
+                // Contact Section
+                contact_us: "አግኙን",
+                get_in_touch: "ከእኛ ጋር ይገናኙ",
+                our_locations: "አድራሻዎቻችን",
+                visit_us: "በሁለቱም ዋና ዋና አድራሻዎቻችን ይቀምሩን",
+                zway_lake: "ዝዋይ ሀይቅ",
+                lakeside_restaurant: "በሀይቅ አጠገብ ምግብ ቤት",
+                addis_ababa: "አዲስ አበባ",
+                city_restaurant: "የከተማ ማዕከል ምግብ ቤት",
+                address: "አድራሻ:",
+                zway_address: "በሀይቅ አጠገብ መንገድ፣ ዝዋይ፣ ኢትዮጵያ",
+                addis_address: "ቦሌ መንገድ፣ አዲስ አበባ፣ ኢትዮጵያ",
+                phone: "ስልክ:",
+                hours: "ሰዓታት:",
+                zway_hours: "ብራንች: 9፡00 ጥዋት - 2፡00 ከሰዓት በኋላ ዕለታዊ<br>ድንበር: 6፡00 ከሰዓት በኋላ - 10፡00 ማታ ዕለታዊ",
+                addis_hours: "ብራንች: 10፡00 ጥዋት - 3፡00 ከሰዓት በኋላ ዕለታዊ<br>ድንበር: 6፡00 ከሰዓት በኋላ - 11፡00 ማታ ዕለታዊ",
+                send_message: "መልእክት ይላኩልን",
+                full_name: "ሙሉ ስም",
+                email_address: "ኢሜይል አድራሻ",
+                preferred_location: "ተመራጭ አድራሻ",
+                select_location: "አድራሻ ይምረጡ",
+                zway_restaurant: "የዝዋይ ሀይቅ ምግብ ቤት",
+                addis_restaurant: "የአዲስ አበባ ምግብ ቤት",
+                subject: "ርዕስ",
+                your_message: "መልእክትዎ",
+                send_message_btn: "መልእክት ይላኩ",
+                
+                // Footer
+                footer_tagline: "ከሀይቅ ወደ ጠረጴዛ ትኩስ · ዘመናዊ የብራንች ተሞክሮ · ዘላቂ ምንጭ",
+                footer_slogan: "በቀጥታ ከዝዋይ ሀይቅ ወደ ሳህንዎ",
+                all_rights: "ሁሉም መብቶች የተጠበቁ ናቸው።"
+            }
+        };
+
+        // Current language
+        let currentLang = 'en';
+
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileToggle.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            // Change icon
+            const icon = this.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Language Selector
+        const languageBtn = document.getElementById('languageBtn');
+        const languageOptions = document.getElementById('languageOptions');
+        const languageOptionsLinks = document.querySelectorAll('.language-option');
+        
+        languageBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            languageOptions.classList.toggle('active');
+        });
+        
+        // Close language selector when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!languageBtn.contains(e.target) && !languageOptions.contains(e.target)) {
+                languageOptions.classList.remove('active');
+            }
+        });
+        
+        // Language selection
+        languageOptionsLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const lang = this.getAttribute('data-lang');
+                setLanguage(lang);
+                
+                // Update active class
+                languageOptionsLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update button
+                const flagClass = lang === 'en' ? 'flag-english' : lang === 'om' ? 'flag-oromic' : 'flag-amharic';
+                languageBtn.querySelector('.language-flag').className = 'language-flag ' + flagClass;
+                languageBtn.querySelector('.translatable').textContent = this.querySelector('.translatable').textContent;
+                
+                // Close dropdown
+                languageOptions.classList.remove('active');
+            });
+        });
+        
+        // Translation function
+        function setLanguage(lang) {
+            currentLang = lang;
+            const translation = translations[lang];
+            
+            // Update all translatable elements
+            document.querySelectorAll('.translatable').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translation[key]) {
+                    element.textContent = translation[key];
+                }
+            });
+            
+            // Update elements without translatable class but with data-translate
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translation[key] && !element.classList.contains('translatable')) {
+                    // Handle HTML content for some elements
+                    if (element.hasAttribute('data-html')) {
+                        element.innerHTML = translation[key];
+                    } else {
+                        element.textContent = translation[key];
+                    }
+                }
+            });
+            
+            // Update select options
+            const locationSelect = document.getElementById('location');
+            if (locationSelect) {
+                locationSelect.options[0].textContent = translation['select_location'] || 'Select a location';
+                locationSelect.options[1].textContent = translation['zway_restaurant'] || 'Zway Lake Restaurant';
+                locationSelect.options[2].textContent = translation['addis_restaurant'] || 'Addis Ababa Restaurant';
+            }
+        }
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mainNav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    mainNav.classList.remove('active');
+                    mobileToggle.querySelector('i').classList.remove('fa-times');
+                    mobileToggle.querySelector('i').classList.add('fa-bars');
+                }
+            });
+        });
+        
+        // Animated fish in the hero section
+        document.addEventListener('DOMContentLoaded', function() {
+            const fishAnimation = document.getElementById('fishAnimation');
+            
+            // Create fish elements
+            for (let i = 0; i < 8; i++) {
+                const fish = document.createElement('div');
+                fish.innerHTML = '🐟';
+                fish.style.position = 'absolute';
+                fish.style.fontSize = Math.random() * 24 + 20 + 'px';
+                fish.style.top = Math.random() * 80 + 10 + '%';
+                fish.style.left = '-50px';
+                fish.style.opacity = Math.random() * 0.5 + 0.3;
+                fish.style.zIndex = '1';
+                fishAnimation.appendChild(fish);
+                
+                // Animate each fish
+                animateFish(fish);
+            }
+            
+            function animateFish(fishElement) {
+                const duration = Math.random() * 20000 + 15000; // 15-35 seconds
+                const startTime = Date.now();
+                const startLeft = -50;
+                const endLeft = window.innerWidth + 50;
+                const verticalMovement = Math.random() * 100 - 50; // -50px to +50px
+                const startTop = parseFloat(fishElement.style.top);
+                
+                function moveFish() {
+                    const currentTime = Date.now();
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    // Horizontal movement (easing for more natural motion)
+                    const currentLeft = startLeft + (endLeft - startLeft) * progress;
+                    
+                    // Vertical movement (slight wave pattern)
+                    const wave = Math.sin(progress * Math.PI * 4) * verticalMovement;
+                    const currentTop = startTop + wave;
+                    
+                    fishElement.style.left = currentLeft + 'px';
+                    fishElement.style.top = currentTop + '%';
+                    
+                    // Flip direction based on movement
+                    if (progress < 0.5) {
+                        fishElement.style.transform = 'scaleX(1)';
+                    } else {
+                        fishElement.style.transform = 'scaleX(-1)';
+                    }
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(moveFish);
+                    } else {
+                        // Reset fish to start position
+                        fishElement.style.left = startLeft + 'px';
+                        fishElement.style.top = startTop + '%';
+                        setTimeout(() => animateFish(fishElement), 1000);
+                    }
+                }
+                
+                moveFish();
+            }
+            
+            // Freshness counter animation
+            const hoursFresh = document.getElementById('hoursFresh');
+            const dailyCatch = document.getElementById('dailyCatch');
+            const speciesCount = document.getElementById('speciesCount');
+            
+            function animateCounter(element, target, duration = 2000) {
+                const start = 0;
+                const increment = target / (duration / 16); // 60fps
+                let current = start;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        element.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        element.textContent = Math.floor(current);
+                    }
+                }, 16);
+            }
+            
+            // Trigger counter animation when section is in view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(hoursFresh, 8);
+                        animateCounter(dailyCatch, 120);
+                        animateCounter(speciesCount, 5);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            observer.observe(document.getElementById('freshnessCounter'));
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const location = document.getElementById('location').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                // In a real application, you would send this data to a server
+                // For this example, we'll just show an alert
+                const successMessage = currentLang === 'en' 
+                    ? `Thank you ${name}! Your message has been received. We'll contact you at ${email} soon.`
+                    : currentLang === 'om'
+                    ? `Galatoomaa ${name}! Ergaan keessan argame. Fuula dura imeelii ${email} irratti si waliin ni hidhu.`
+                    : `አመሰግናለሁ ${name}! መልእክትዎ ተቀብለናል። በቅርብ ጊዜ በ${email} እናግኝዎታለን።`;
+                
+                alert(successMessage);
+                
+                // Reset form
+                contactForm.reset();
+            });
+            
+            // Sticky header background on scroll
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.backgroundColor = 'rgba(26, 95, 122, 0.98)';
+                } else {
+                    header.style.backgroundColor = 'rgba(26, 95, 122, 0.95)';
+                }
+            });
+        });
+
+        // Google Maps Initialization
+        function initMaps() {
+            // Zway Lake Location (Approximate coordinates for Zway, Ethiopia)
+            const zwayLocation = { lat: 7.9480, lng: 38.7710 };
+            
+            // Addis Ababa Location (Bole Road area)
+            const addisLocation = { lat: 9.0227, lng: 38.7468 };
+            
+            // Create Zway Lake Map
+            const zwayMap = new google.maps.Map(document.getElementById('zway-map'), {
+                zoom: 15,
+                center: zwayLocation,
+                mapTypeId: 'roadmap',
+                styles: [
+                    {
+                        featureType: "poi",
+                        elementType: "labels",
+                        stylers: [{ visibility: "off" }]
+                    }
+                ]
+            });
+            
+            // Create Addis Ababa Map
+            const addisMap = new google.maps.Map(document.getElementById('addis-map'), {
+                zoom: 15,
+                center: addisLocation,
+                mapTypeId: 'roadmap',
+                styles: [
+                    {
+                        featureType: "poi",
+                        elementType: "labels",
+                        stylers: [{ visibility: "off" }]
+                    }
+                ]
+            });
+            
+            // Add markers with custom icons
+            const zwayMarker = new google.maps.Marker({
+                position: zwayLocation,
+                map: zwayMap,
+                title: "Tadese Fish House - Zway Lake",
+                icon: {
+                    url: "https://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+                }
+            });
+            
+            const addisMarker = new google.maps.Marker({
+                position: addisLocation,
+                map: addisMap,
+                title: "Tadese Fish House - Addis Ababa",
+                icon: {
+                    url: "https://maps.google.com/mapfiles/ms/icons/red-dot.png"
+                }
+            });
+            
+            // Add info windows
+            const zwayInfoWindow = new google.maps.InfoWindow({
+                content: `
+                    <div style="padding: 10px;">
+                        <h3 style="margin: 0 0 10px; color: #1a5f7a;">Tadese Fish House - Zway Lake</h3>
+                        <p style="margin: 0;">Lakeshore Road, Zway, Ethiopia</p>
+                        <p style="margin: 5px 0;">Phone: +251 123 456 789</p>
+                        <p style="margin: 0;"><strong>Brunch:</strong> 9AM - 2PM Daily</p>
+                        <p style="margin: 0;"><strong>Dinner:</strong> 6PM - 10PM Daily</p>
+                    </div>
+                `
+            });
+            
+            const addisInfoWindow = new google.maps.InfoWindow({
+                content: `
+                    <div style="padding: 10px;">
+                        <h3 style="margin: 0 0 10px; color: #1a5f7a;">Tadese Fish House - Addis Ababa</h3>
+                        <p style="margin: 0;">Bole Road, Addis Ababa, Ethiopia</p>
+                        <p style="margin: 5px 0;">Phone: +251 987 654 321</p>
+                        <p style="margin: 0;"><strong>Brunch:</strong> 10AM - 3PM Daily</p>
+                        <p style="margin: 0;"><strong>Dinner:</strong> 6PM - 11PM Daily</p>
+                    </div>
+                `
+            });
+            
+            // Add click events to markers
+            zwayMarker.addListener('click', () => {
+                zwayInfoWindow.open(zwayMap, zwayMarker);
+            });
+            
+            addisMarker.addListener('click', () => {
+                addisInfoWindow.open(addisMap, addisMarker);
+            });
+            
+            // Open info windows by default
+            zwayInfoWindow.open(zwayMap, zwayMarker);
+            addisInfoWindow.open(addisMap, addisMarker);
+        }
+
+        // Handle Google Maps API loading error
+        window.gm_authFailure = function() {
+            document.getElementById('zway-map').innerHTML = '<div style="padding: 20px; text-align: center;"><i class="fas fa-map-marker-alt" style="font-size: 3rem; color: #1a5f7a; margin-bottom: 15px;"></i><p>Google Maps failed to load. Please check your internet connection.</p><p>Zway Lake Location: Lakeshore Road, Zway, Ethiopia</p></div>';
+            document.getElementById('addis-map').innerHTML = '<div style="padding: 20px; text-align: center;"><i class="fas fa-map-marker-alt" style="font-size: 3rem; color: #1a5f7a; margin-bottom: 15px;"></i><p>Google Maps failed to load. Please check your internet connection.</p><p>Addis Ababa Location: Bole Road, Addis Ababa, Ethiopia</p></div>';
+        };
+
+        // Custom smooth scrolling with adjustable speed
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+            // Close mobile menu if open
+            if (window.innerWidth <= 768) {
+                const mainNav = document.getElementById('mainNav');
+                const mobileToggle = document.getElementById('mobileToggle');
+                if (mainNav && mobileToggle) {
+                    mainNav.classList.remove('active');
+                    const icon = mobileToggle.querySelector('i');
+                    if (icon) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            }
+            
+            // Custom smooth scroll function
+            smoothScrollTo(targetElement);
+        }
+    });
+});
+
+// Custom smooth scroll function with adjustable speed
+function smoothScrollTo(targetElement) {
+    const headerHeight = 80; // Fixed header height
+    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+    const startPosition = window.pageYOffset;
+    const distance = targetPosition - startPosition;
+    
+    // ADJUST THIS VALUE TO CHANGE SPEED:
+    // Higher duration = slower scroll (1500ms = 1.5 seconds)
+    const duration = 1200; // Try values between 800-2000
+    
+    let startTime = null;
+    
+    function animation(currentTime) {
+        if (startTime === null) startTime = currentTime;
+        const timeElapsed = currentTime - startTime;
+        const progress = Math.min(timeElapsed / duration, 1);
+        
+        // Easing function for smoother acceleration/deceleration
+        const ease = easeInOutCubic(progress);
+        
+        window.scrollTo(0, startPosition + (distance * ease));
+        
+        if (timeElapsed < duration) {
+            requestAnimationFrame(animation);
+        } else {
+            // Update URL after scroll completes
+            history.pushState(null, null, '#' + targetElement.id);
+        }
+    }
+    
+    requestAnimationFrame(animation);
+}
+
+// Easing function for smooth acceleration and deceleration
+function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+    </script>
+</body>
+</html>
